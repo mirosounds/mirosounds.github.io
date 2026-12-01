@@ -134,6 +134,8 @@ textarea:focus,input[type=text]:focus,input[type=email]:focus{outline:none;borde
 .chips label.na{border-style:dashed;color:var(--muted)}
 .chips input:checked+label.na{background:var(--muted);border-color:var(--muted);color:var(--cream)}
 
+.chips.improve{margin-bottom:12px}
+.chips.improve label{font-size:11px;padding:7px 11px}
 /* Artist by artist */
 .deep-link{
   display:none;appearance:none;border:none;background:none;cursor:pointer;margin-top:12px;padding:0;
@@ -257,7 +259,8 @@ button[type=submit]:disabled{opacity:.55;pointer-events:none}
 
     <div class="field">
       <label for="better" id="betterLabel">Anything we could have done differently?</label>
-      <span class="hint">Even a few words helps.</span>
+      <span class="hint">Tap any that apply, and add a few words if you can.</span>
+      <div class="chips improve" id="improve"></div>
       <div class="box"><textarea id="better" name="better"></textarea></div>
     </div>
 
@@ -390,6 +393,7 @@ NEXT.forEach(function (n, i) {
   nextEl.insertAdjacentHTML('beforeend',
     '<input type="checkbox" name="next" id="next' + i + '" value="' + n + '"><label for="next' + i + '">' + n + '</label>');
 });
+document.getElementById('improve').innerHTML = tickChips('improve', ['Bring us in earlier', 'Speak to your client directly', 'More known names', 'More unexpected finds', 'Fewer, stronger options']);
 var lostEl = document.getElementById('lost');
 lostEl.innerHTML = tickChips('lost', LOST);
 var went = document.getElementById('went');
@@ -480,7 +484,7 @@ document.getElementById('addArtist').addEventListener('click', function () {
   addArtist().querySelector('.artist-name').focus();
 });
 function ticked(name) {
-  return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (c) { return c.value; }).join(', ');
+  return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (c) { return c.value; }).join(' / ');
 }
 function artistDetail() {
   return Array.prototype.map.call(document.querySelectorAll('.artist'), function (a) {
@@ -532,6 +536,7 @@ form.addEventListener('submit', function (e) {
   }
   data.artistDetail = artistDetail();
   data.lostWhy = document.getElementById('next1').checked ? ticked('lost') : '';
+  data.improve = ticked('improve');
   data.better = form.better.value.trim();
   var again = form.querySelector('input[name=again]:checked');
   data.again = again ? again.value : '';
