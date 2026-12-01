@@ -136,6 +136,8 @@ textarea:focus,input[type=text]:focus,input[type=email]:focus{outline:none;borde
 
 .chips.improve{margin-bottom:12px}
 .chips.improve label{font-size:11px;padding:7px 11px}
+#better{min-height:112px}
+@media (max-width:520px){#better{min-height:150px}}
 /* Artist by artist */
 .deep-link{
   display:none;appearance:none;border:none;background:none;cursor:pointer;margin-top:12px;padding:0;
@@ -259,9 +261,8 @@ button[type=submit]:disabled{opacity:.55;pointer-events:none}
 
     <div class="field">
       <label for="better" id="betterLabel">Anything we could have done differently?</label>
-      <span class="hint">Tap any that apply, and add a few words if you can.</span>
-      <div class="chips improve" id="improve"></div>
-      <div class="box"><textarea id="better" name="better"></textarea></div>
+      <span class="hint">Thoughts and feedback very much welcome.</span>
+      <div class="box"><textarea id="better" name="better" placeholder="e.g. Bring us in earlier / Connect with our client directly / More known names / More unexpected finds / Fewer, stronger options"></textarea></div>
     </div>
 
     <div class="field">
@@ -354,15 +355,15 @@ function buildRows(list, el) {
     var choices = CHOICES.slice();
     var html = '<div class="row-top"><span class="row-label" id="l-' + key + '">' + r[1] + '</span>' +
                '<span class="chips" role="radiogroup" aria-labelledby="l-' + key + '">';
+    if (key === 'pricing') {
+      html += '<input type="radio" name="pricing" id="pricingNA" value="' + esc(NOT_REACHED) + '">' +
+              '<label for="pricingNA" class="na">' + NOT_REACHED + '</label><span class="chip-gap"></span>';
+    }
     choices.forEach(function (c, i) {
       var id = key + i;
       html += '<input type="radio" name="' + key + '" id="' + id + '" value="' + c + '">' +
               '<label for="' + id + '">' + c + '</label>';
     });
-    if (key === 'pricing') {
-      html += '<span class="chip-gap"></span><input type="radio" name="pricing" id="pricingNA" value="' + esc(NOT_REACHED) + '">' +
-              '<label for="pricingNA" class="na">' + NOT_REACHED + '</label>';
-    }
     html += '</span></div>' +
             '<div class="reveal why"><div><div class="reasons">' +
             '<span class="reasons-q">What would have made it spot on?</span>' +
@@ -393,7 +394,6 @@ NEXT.forEach(function (n, i) {
   nextEl.insertAdjacentHTML('beforeend',
     '<input type="checkbox" name="next" id="next' + i + '" value="' + n + '"><label for="next' + i + '">' + n + '</label>');
 });
-document.getElementById('improve').innerHTML = tickChips('improve', ['Bring us in earlier', 'Speak to your client directly', 'More known names', 'More unexpected finds', 'Fewer, stronger options']);
 var lostEl = document.getElementById('lost');
 lostEl.innerHTML = tickChips('lost', LOST);
 var went = document.getElementById('went');
@@ -536,7 +536,6 @@ form.addEventListener('submit', function (e) {
   }
   data.artistDetail = artistDetail();
   data.lostWhy = document.getElementById('next1').checked ? ticked('lost') : '';
-  data.improve = ticked('improve');
   data.better = form.better.value.trim();
   var again = form.querySelector('input[name=again]:checked');
   data.again = again ? again.value : '';
