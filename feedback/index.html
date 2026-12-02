@@ -126,7 +126,7 @@ textarea:focus,input[type=text]:focus,input[type=email]:focus{outline:none;borde
 /* Reason chips: open under a rating of Could be better or Fine */
 .reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s ease,opacity .5s ease}
 .reveal>div{overflow:hidden}
-.row.needs-why .why,.reveal.open{grid-template-rows:1fr;opacity:1}
+.row.needs-why .why,.row.spot .plus,.reveal.open{grid-template-rows:1fr;opacity:1}
 .reasons{padding-top:14px}
 .reasons-q{display:block;font-size:14.5px;color:var(--muted);margin-bottom:10px}
 .reasons .chips label{font-size:11px;padding:7px 11px}
@@ -334,6 +334,13 @@ var REASONS = {
   performance: ['Energy not quite right', 'Track choices not quite right', 'Sound or set-up issues', 'Timekeeping or professionalism'],
   admin: ['Contracts slow or unclear', 'Invoices unclear', "Payment terms didn't suit", 'Too much admin on our side']
 };
+var PLUS = {
+  discovery: ['Bring us in earlier', 'Connect directly with our client', 'A quicker brief process', 'Clearer next steps'],
+  artists: ['More unexpected finds', 'More known names', 'Fewer, stronger options', 'More variety of formats'],
+  presentation: ['More video', 'Easier to share with our client', 'Presented in our branding'],
+  communication: ['Faster turnaround', 'More calls, fewer emails', 'Regular check-ins', 'Updates without asking'],
+  pricing: ["Clearer on what's included", 'Lower-cost alternatives', 'Budget tiers to choose from', 'Package/Bundle options']
+};
 var LOST = ["Artists weren't quite right", 'Over budget', 'Artists were no longer available', 'Only booked part of it', 'We booked artists we already work with', 'We went with another music company', 'Client went with their own contacts or finds'];
 function esc(t) { return t.replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
 function tickChips(name, list) {
@@ -369,6 +376,10 @@ function buildRows(list, el) {
             '<span class="reasons-q">What would have made it spot on?</span>' +
             '<div class="chips">' + tickChips(key + 'Why', REASONS[key]) + '</div>' +
             '</div></div></div>' +
+            (PLUS[key] ? '<div class="reveal plus"><div><div class="reasons">' +
+              '<span class="reasons-q">Anything that would make it even better?</span>' +
+              '<div class="chips">' + tickChips(key + 'Plus', PLUS[key]) + '</div>' +
+              '</div></div></div>' : '') +
             '<div class="note"><div><div class="box">' +
             '<textarea name="' + key + 'Note" placeholder="Add a comment (optional)" aria-label="Comment on ' + r[1] + '"></textarea>' +
             '</div></div></div>';
@@ -380,7 +391,8 @@ function buildRows(list, el) {
       var na = v === NOT_REACHED;
       row.classList.toggle('rated', !na);
       row.classList.toggle('needs-why', v === CHOICES[0] || v === CHOICES[1]);
-      note.placeholder = v === CHOICES[2] ? 'Anything that would make it even better?' : 'Add a comment (optional)';
+      row.classList.toggle('spot', v === CHOICES[2]);
+      note.placeholder = (v === CHOICES[2] && !PLUS[key]) ? 'Anything that would make it even better?' : 'Add a comment (optional)';
     });
     el.appendChild(row);
   });
@@ -484,7 +496,7 @@ document.getElementById('addArtist').addEventListener('click', function () {
   addArtist().querySelector('.artist-name').focus();
 });
 function ticked(name) {
-  return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (c) { return c.value; }).join(' / ');
+  return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (c) { return c.value; }).join(' \u00B7 ');
 }
 function artistDetail() {
   return Array.prototype.map.call(document.querySelectorAll('.artist'), function (a) {
@@ -529,6 +541,7 @@ form.addEventListener('submit', function (e) {
     data[r[0]] = picked ? picked.value : '';
     data[r[0] + 'Note'] = form[r[0] + 'Note'].value.trim();
     data[r[0] + 'Why'] = (picked && (picked.value === CHOICES[0] || picked.value === CHOICES[1])) ? ticked(r[0] + 'Why') : '';
+    if (PLUS[r[0]]) data[r[0] + 'Plus'] = (picked && picked.value === CHOICES[2]) ? ticked(r[0] + 'Plus') : '';
   });
   if (yes) {
     data.quote = form.quote.value.trim();
