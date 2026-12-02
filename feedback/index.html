@@ -136,8 +136,8 @@ textarea:focus,input[type=text]:focus,input[type=email]:focus{outline:none;borde
 
 .chips.improve{margin-bottom:12px}
 .chips.improve label{font-size:11px;padding:7px 11px}
-#better{min-height:112px}
-@media (max-width:520px){#better{min-height:150px}}
+#better{min-height:96px}
+.field.outcome{margin-top:46px}
 /* Artist by artist */
 .deep-link{
   display:none;appearance:none;border:none;background:none;cursor:pointer;margin-top:12px;padding:0;
@@ -165,6 +165,7 @@ textarea:focus,input[type=text]:focus,input[type=email]:focus{outline:none;borde
   transition:border-color .3s ease,background .3s ease;
 }
 .add-artist:hover{border-color:var(--maroon);background:var(--paper)}
+@media (max-width:520px){.chip-gap{flex-basis:100%;height:0}}
 @media (max-width:520px){.artist-top{flex-direction:column;align-items:stretch;gap:10px}}
 
 .field{margin-top:38px}
@@ -228,7 +229,7 @@ button[type=submit]:disabled{opacity:.55;pointer-events:none}
   <p class="eyebrow rise d1">Quick feedback &middot; 2-5 minutes</p>
   <h1 class="rise d1">How did we do?</h1>
   <p class="lede rise d2">Please be honest - the good, the bad (and the ugly) - it's how we keep improving and building something that works for you. Tap what feels right, skip what you like.</p>
-  <p class="talk-hint rise d2"><span class="talk-icon" id="talkIcon"></span>Feel free to waffle - tap the mic in any comment box to talk instead of type.</p>
+  <p class="talk-hint rise d2"><span class="talk-icon" id="talkIcon"></span>Tap the mic in any comment box if it's easier to talk instead of type.</p>
 
   <form id="form" class="rise d3" novalidate>
 
@@ -241,9 +242,9 @@ button[type=submit]:disabled{opacity:.55;pointer-events:none}
     <p class="sub">How you found the experience of working with us.</p>
     <div class="rows" id="rowsMain"></div>
 
-    <div class="field">
-      <span class="label">What happened next?</span>
-      <span class="hint">Tick any that apply.</span>
+    <div class="field outcome">
+      <h2>What was the outcome?</h2>
+      <p class="sub">Tick any that apply.</p>
       <div class="chips" id="next"></div>
       <div class="reveal" id="lostWrap"><div><div class="reasons">
         <span class="reasons-q">What swung it?</span>
@@ -261,8 +262,7 @@ button[type=submit]:disabled{opacity:.55;pointer-events:none}
 
     <div class="field">
       <label for="better" id="betterLabel">Anything we could have done differently?</label>
-      <span class="hint">Thoughts and feedback very much welcome.</span>
-      <div class="box"><textarea id="better" name="better" placeholder="e.g. Bring us in earlier / Connect with our client directly / More known names / More unexpected finds / Fewer, stronger options"></textarea></div>
+      <div class="box"><textarea id="better" name="better" placeholder="Any further thoughts and feedback very much welcome (optional)"></textarea></div>
     </div>
 
     <div class="field">
@@ -324,7 +324,7 @@ var WENT = [
 var CHOICES = ['Could be better', 'Fine', 'Spot on'];
 var NOT_REACHED = "Didn't get this far";
 var REASONS = {
-  discovery: ['Brief not fully understood', 'We needed more steer from you', 'Not clear how working with you works', 'Felt too long or involved', 'Slow to get going'],
+  discovery: ['Brief not fully understood', 'We needed more steer from you', 'Not clear how working with you works', 'Felt too long or involved', 'Connect directly with our client'],
   artists: ['Not enough options', 'Too many options', 'Not quite right for the brief', 'Too safe or predictable', 'Calibre not as expected'],
   pricing: ['Higher than expected', 'Lower than expected', "Unclear what's included", 'Needed more guidance on costs'],
   presentation: ['Hard to compare options', 'Not enough detail', 'Too much information', "Didn't bring the artists to life", 'Hard to share with our client'],
